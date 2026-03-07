@@ -16,7 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from library.views import create_author, create_library # Replace your_app_name with your actual app folder name
+from library import views
+# We put the view directly in the urls file for a quick test
+@api_view(['GET'])
+def test_api(request):
+    return Response({"message": "Connected to Django from Postman!"})
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/test/', test_api),
+    path('', test_api),  # This is the URL for Postman
+    path('api/author/', create_author),
+    path('api/author/<int:pk>/', views.create_author),
+    path('api/library/', create_library),
+    path('api/library/<int:pk>/', views.create_library),
+    path('api/books/', views.book_list),
+    path('api/books/<int:pk>/', views.book_list),
 ]
